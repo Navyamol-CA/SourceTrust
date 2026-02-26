@@ -1,0 +1,253 @@
+2026-02-22 11:52:25,074 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5004
+2026-02-22 11:52:25,074 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-22 11:52:32,330 - INFO - 127.0.0.1 - - [22/Feb/2026 11:52:32] "POST /predict HTTP/1.1" 200 -
+2026-02-22 11:52:34,377 - INFO - 127.0.0.1 - - [22/Feb/2026 11:52:34] "POST /predict HTTP/1.1" 200 -
+2026-02-22 11:52:36,406 - INFO - ANALYSIS_START - URL: https://example-news.com, Type: news, Total Articles: 6
+2026-02-22 11:52:36,486 - INFO - PREPROCESSING_STATS - Total Texts: 6, Total Chars: 361, Avg Length: 60.2
+2026-02-22 11:52:36,488 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5, 'unknown': 1}
+2026-02-22 11:52:36,489 - INFO - MODEL_USAGE - {'en': 5, 'unknown': 1}
+2026-02-22 11:52:36,491 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.100, Punctuation: 0.133, Caps: 0.100
+2026-02-22 11:52:36,492 - INFO - ANALYSIS_COMPLETE - Final Score: 0.2, Confidence: Medium, Processing Time: 0.08s
+2026-02-22 11:52:36,493 - ERROR - Exception on /source_score [POST]
+Traceback (most recent call last):
+  File "C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask_cors\extension.py", line 176, in wrapped_function
+    return cors_after_request(app.make_response(f(*args, **kwargs)))
+                                                ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\OneDrive\Desktop\MCA-SourceTrust\ml_service\app.py", line 45, in source_score
+    result = aggregate_source(contents, url)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hp\OneDrive\Desktop\MCA-SourceTrust\ml_service\source_aggregation.py", line 90, in aggregate_source
+    std_deviation = np.std(fake_probs) if len(fake_probs) > 1 else 0
+                    ^^
+NameError: name 'np' is not defined
+2026-02-22 11:52:36,601 - INFO - 127.0.0.1 - - [22/Feb/2026 11:52:36] "[35m[1mPOST /source_score HTTP/1.1[0m" 500 -
+2026-02-22 11:52:38,625 - INFO - ANALYSIS_START - URL: https://example-malayalam.com, Type: news, Total Articles: 3
+2026-02-22 11:52:38,626 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 3 articles found, Context: https://example-malayalam.com
+2026-02-22 11:52:38,629 - INFO - 127.0.0.1 - - [22/Feb/2026 11:52:38] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 11:52:40,675 - INFO - ANALYSIS_START - URL: https://example.com, Type: news, Total Articles: 1
+2026-02-22 11:52:40,676 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 1 articles found, Context: https://example.com
+2026-02-22 11:52:40,676 - INFO - 127.0.0.1 - - [22/Feb/2026 11:52:40] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 12:00:51,105 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5004
+2026-02-22 12:00:51,106 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-22 12:00:56,355 - INFO - 127.0.0.1 - - [22/Feb/2026 12:00:56] "POST /predict HTTP/1.1" 200 -
+2026-02-22 12:00:58,402 - INFO - 127.0.0.1 - - [22/Feb/2026 12:00:58] "POST /predict HTTP/1.1" 200 -
+2026-02-22 12:01:00,442 - INFO - ANALYSIS_START - URL: https://example-news.com, Type: news, Total Articles: 6
+2026-02-22 12:01:00,528 - INFO - PREPROCESSING_STATS - Total Texts: 6, Total Chars: 361, Avg Length: 60.2
+2026-02-22 12:01:00,529 - INFO - LANGUAGE_DISTRIBUTION - {'en': 6}
+2026-02-22 12:01:00,530 - INFO - MODEL_USAGE - {'en': 6}
+2026-02-22 12:01:00,531 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.133, Punctuation: 0.200, Caps: 0.117
+2026-02-22 12:01:00,531 - INFO - ANALYSIS_COMPLETE - Final Score: 0.1, Confidence: Medium, Processing Time: 0.09s
+2026-02-22 12:01:00,532 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.914, Std Dev: 0.070, Raw Score: 0.086, Final Score: 0.150
+2026-02-22 12:01:00,533 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 12:01:00,534 - INFO - 127.0.0.1 - - [22/Feb/2026 12:01:00] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 12:01:02,576 - INFO - ANALYSIS_START - URL: https://example-malayalam.com, Type: news, Total Articles: 3
+2026-02-22 12:01:02,576 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 3 articles found, Context: https://example-malayalam.com
+2026-02-22 12:01:02,576 - INFO - 127.0.0.1 - - [22/Feb/2026 12:01:02] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 12:01:04,646 - INFO - ANALYSIS_START - URL: https://example.com, Type: news, Total Articles: 1
+2026-02-22 12:01:04,646 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 1 articles found, Context: https://example.com
+2026-02-22 12:01:04,646 - INFO - 127.0.0.1 - - [22/Feb/2026 12:01:04] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 12:02:49,349 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5004
+2026-02-22 12:02:49,350 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-22 12:02:54,598 - INFO - 127.0.0.1 - - [22/Feb/2026 12:02:54] "POST /predict HTTP/1.1" 200 -
+2026-02-22 12:02:56,634 - INFO - 127.0.0.1 - - [22/Feb/2026 12:02:56] "POST /predict HTTP/1.1" 200 -
+2026-02-22 12:02:58,664 - INFO - ANALYSIS_START - URL: https://example-news.com, Type: news, Total Articles: 6
+2026-02-22 12:02:58,684 - INFO - PREPROCESSING_STATS - Total Texts: 6, Total Chars: 361, Avg Length: 60.2
+2026-02-22 12:02:58,684 - INFO - LANGUAGE_DISTRIBUTION - {'en': 6}
+2026-02-22 12:02:58,686 - INFO - MODEL_USAGE - {'en': 6}
+2026-02-22 12:02:58,686 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.133, Punctuation: 0.200, Caps: 0.117
+2026-02-22 12:02:58,687 - INFO - ANALYSIS_COMPLETE - Final Score: 0.1, Confidence: Medium, Processing Time: 0.02s
+2026-02-22 12:02:58,688 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.914, Std Dev: 0.070, Raw Score: 0.086, Final Score: 0.150
+2026-02-22 12:02:58,689 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 12:02:58,690 - INFO - 127.0.0.1 - - [22/Feb/2026 12:02:58] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 12:03:00,726 - INFO - ANALYSIS_START - URL: https://example-malayalam.com, Type: news, Total Articles: 3
+2026-02-22 12:03:00,726 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 3 articles found, Context: https://example-malayalam.com
+2026-02-22 12:03:00,727 - INFO - 127.0.0.1 - - [22/Feb/2026 12:03:00] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 12:03:02,764 - INFO - ANALYSIS_START - URL: https://example.com, Type: news, Total Articles: 1
+2026-02-22 12:03:02,765 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 1 articles found, Context: https://example.com
+2026-02-22 12:03:02,765 - INFO - 127.0.0.1 - - [22/Feb/2026 12:03:02] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 12:03:55,415 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5005
+2026-02-22 12:03:55,415 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-22 12:03:59,450 - INFO - ANALYSIS_START - URL: https://example.com, Type: news, Total Articles: 1
+2026-02-22 12:03:59,451 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 1 articles found, Context: https://example.com
+2026-02-22 12:03:59,451 - INFO - 127.0.0.1 - - [22/Feb/2026 12:03:59] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 12:04:01,490 - INFO - ANALYSIS_START - URL: https://example.com, Type: news, Total Articles: 1
+2026-02-22 12:04:01,490 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 1 articles found, Context: https://example.com
+2026-02-22 12:04:01,491 - INFO - 127.0.0.1 - - [22/Feb/2026 12:04:01] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 12:25:36,291 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-02-22 12:25:36,291 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-22 12:25:36,300 - INFO -  * Restarting with stat
+2026-02-22 12:25:37,935 - WARNING -  * Debugger is active!
+2026-02-22 12:25:37,960 - INFO -  * Debugger PIN: 694-190-452
+2026-02-22 12:27:49,446 - INFO - ANALYSIS_START - URL: https://www.thehindu.com/, Type: news, Total Articles: 5
+2026-02-22 12:27:50,324 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 8341, Avg Length: 1668.2
+2026-02-22 12:27:50,336 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 12:27:50,338 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 12:27:50,338 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.680
+2026-02-22 12:27:50,338 - INFO - ANALYSIS_COMPLETE - Final Score: 0.9, Confidence: Medium, Processing Time: 0.89s
+2026-02-22 12:27:50,338 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.102, Std Dev: 0.016, Raw Score: 0.898, Final Score: 0.835
+2026-02-22 12:27:50,338 - INFO - BIAS_ADJUSTMENT - Applied: +0.050
+2026-02-22 12:27:50,338 - INFO - 127.0.0.1 - - [22/Feb/2026 12:27:50] "POST /source_url HTTP/1.1" 200 -
+2026-02-22 12:37:38,448 - INFO -  * Detected change in 'C:\\Users\\hp\\OneDrive\\Desktop\\MCA-SourceTrust\\ml_service\\app.py', reloading
+2026-02-22 12:37:39,272 - INFO -  * Restarting with stat
+2026-02-22 12:40:26,104 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.52.124.235:5000
+2026-02-22 12:40:26,104 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-22 12:40:53,138 - INFO - 127.0.0.1 - - [22/Feb/2026 12:40:53] "GET /health HTTP/1.1" 200 -
+2026-02-22 13:20:18,152 - INFO - 127.0.0.1 - - [22/Feb/2026 13:20:18] "GET /health HTTP/1.1" 200 -
+2026-02-22 13:20:24,576 - INFO - Analyzing URL: https://www.bbc.com/news
+2026-02-22 13:20:34,780 - INFO - ANALYSIS_START - URL: https://www.bbc.com/news, Type: news, Total Articles: 5
+2026-02-22 13:20:34,821 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 20446, Avg Length: 4089.2
+2026-02-22 13:20:34,821 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 13:20:34,821 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 13:20:34,821 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.020, Punctuation: 0.000, Caps: 0.420
+2026-02-22 13:20:34,821 - INFO - ANALYSIS_COMPLETE - Final Score: 0.9, Confidence: Medium, Processing Time: 0.04s
+2026-02-22 13:20:34,821 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.077, Std Dev: 0.026, Raw Score: 0.923, Final Score: 0.866
+2026-02-22 13:20:34,821 - INFO - BIAS_ADJUSTMENT - Applied: +0.050
+2026-02-22 13:20:34,821 - INFO - 127.0.0.1 - - [22/Feb/2026 13:20:34] "POST /analyze HTTP/1.1" 200 -
+2026-02-22 19:52:20,406 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.168.35.235:5000
+2026-02-22 19:52:20,409 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-22 19:54:53,000 - INFO - 127.0.0.1 - - [22/Feb/2026 19:54:53] "GET /health HTTP/1.1" 200 -
+2026-02-22 19:54:57,623 - INFO - Analyzing URL: https://www.bbc.com/news
+2026-02-22 19:55:01,258 - INFO - ANALYSIS_START - URL: https://www.bbc.com/news, Type: news, Total Articles: 3
+2026-02-22 19:55:01,258 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 3 articles found, Context: https://www.bbc.com/news
+2026-02-22 19:55:01,261 - INFO - 127.0.0.1 - - [22/Feb/2026 19:55:01] "POST /analyze HTTP/1.1" 200 -
+2026-02-22 19:55:06,507 - INFO - 127.0.0.1 - - [22/Feb/2026 19:55:06] "POST /predict HTTP/1.1" 200 -
+2026-02-22 20:19:46,320 - INFO - 127.0.0.1 - - [22/Feb/2026 20:19:46] "GET /health HTTP/1.1" 200 -
+2026-02-22 20:19:48,342 - INFO - Analyzing URL: https://www.thehindu.com/
+2026-02-22 20:20:21,368 - INFO - Analyzing URL: https://www.opindia.com/
+2026-02-22 20:20:47,202 - INFO - ANALYSIS_START - URL: https://www.thehindu.com/, Type: news, Total Articles: 10
+2026-02-22 20:20:47,252 - INFO - PREPROCESSING_STATS - Total Texts: 10, Total Chars: 18258, Avg Length: 1825.8
+2026-02-22 20:20:47,252 - INFO - LANGUAGE_DISTRIBUTION - {'en': 10}
+2026-02-22 20:20:47,252 - INFO - MODEL_USAGE - {'en': 10}
+2026-02-22 20:20:47,252 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.010, Punctuation: 0.000, Caps: 0.610
+2026-02-22 20:20:47,252 - INFO - ANALYSIS_COMPLETE - Final Score: 0.9, Confidence: Medium, Processing Time: 0.05s
+2026-02-22 20:20:47,252 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.104, Std Dev: 0.016, Raw Score: 0.896, Final Score: 0.836
+2026-02-22 20:20:47,252 - INFO - BIAS_ADJUSTMENT - Applied: +0.050
+2026-02-22 20:20:47,252 - INFO - 127.0.0.1 - - [22/Feb/2026 20:20:47] "POST /analyze HTTP/1.1" 200 -
+2026-02-22 20:20:54,422 - INFO - Analyzing URL: http://example.com/
+2026-02-22 20:20:55,059 - INFO - ANALYSIS_START - URL: http://example.com/, Type: news, Total Articles: 1
+2026-02-22 20:20:55,059 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 1 articles found, Context: http://example.com/
+2026-02-22 20:20:55,059 - INFO - 127.0.0.1 - - [22/Feb/2026 20:20:55] "POST /analyze HTTP/1.1" 200 -
+2026-02-22 20:21:07,097 - INFO - ANALYSIS_START - URL: https://www.opindia.com/, Type: news, Total Articles: 10
+2026-02-22 20:21:07,274 - INFO - PREPROCESSING_STATS - Total Texts: 10, Total Chars: 104691, Avg Length: 10469.1
+2026-02-22 20:21:07,274 - INFO - LANGUAGE_DISTRIBUTION - {'en': 10}
+2026-02-22 20:21:07,289 - INFO - MODEL_USAGE - {'en': 10}
+2026-02-22 20:21:07,289 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.170, Punctuation: 0.000, Caps: 0.630
+2026-02-22 20:21:07,289 - INFO - ANALYSIS_COMPLETE - Final Score: 0.9, Confidence: Medium, Processing Time: 0.19s
+2026-02-22 20:21:07,289 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.088, Std Dev: 0.031, Raw Score: 0.912, Final Score: 0.831
+2026-02-22 20:21:07,289 - INFO - BIAS_ADJUSTMENT - Applied: +0.050
+2026-02-22 20:21:07,290 - INFO - 127.0.0.1 - - [22/Feb/2026 20:21:07] "POST /analyze HTTP/1.1" 200 -
+2026-02-22 20:21:28,269 - INFO - 127.0.0.1 - - [22/Feb/2026 20:21:28] "GET /health HTTP/1.1" 200 -
+2026-02-22 20:21:30,319 - INFO - ANALYSIS_START - URL: mainstream_test, Type: news, Total Articles: 5
+2026-02-22 20:21:30,341 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 588, Avg Length: 117.6
+2026-02-22 20:21:30,341 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 20:21:30,341 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 20:21:30,341 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-22 20:21:30,341 - INFO - ANALYSIS_COMPLETE - Final Score: 0.3, Confidence: Medium, Processing Time: 0.02s
+2026-02-22 20:21:30,341 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.741, Std Dev: 0.102, Raw Score: 0.259, Final Score: 0.307
+2026-02-22 20:21:30,341 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 20:21:30,341 - INFO - 127.0.0.1 - - [22/Feb/2026 20:21:30] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 20:21:32,875 - INFO - ANALYSIS_START - URL: biased_test, Type: news, Total Articles: 5
+2026-02-22 20:21:32,911 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 342, Avg Length: 68.4
+2026-02-22 20:21:32,911 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 20:21:32,911 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 20:21:32,911 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.160, Punctuation: 0.440, Caps: 0.320
+2026-02-22 20:21:32,911 - INFO - ANALYSIS_COMPLETE - Final Score: 0.0, Confidence: Medium, Processing Time: 0.03s
+2026-02-22 20:21:32,911 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.973, Std Dev: 0.022, Raw Score: 0.027, Final Score: 0.150
+2026-02-22 20:21:32,913 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 20:21:32,913 - INFO - 127.0.0.1 - - [22/Feb/2026 20:21:32] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 20:21:35,459 - INFO - ANALYSIS_START - URL: weak_test, Type: news, Total Articles: 5
+2026-02-22 20:21:35,480 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 122, Avg Length: 24.4
+2026-02-22 20:21:35,482 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 20:21:35,482 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 20:21:35,482 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-22 20:21:35,482 - INFO - ANALYSIS_COMPLETE - Final Score: 0.1, Confidence: Medium, Processing Time: 0.02s
+2026-02-22 20:21:35,482 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.912, Std Dev: 0.009, Raw Score: 0.088, Final Score: 0.171
+2026-02-22 20:21:35,483 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 20:21:35,483 - INFO - 127.0.0.1 - - [22/Feb/2026 20:21:35] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 20:29:31,324 - INFO - 127.0.0.1 - - [22/Feb/2026 20:29:31] "GET /health HTTP/1.1" 200 -
+2026-02-22 20:29:33,374 - INFO - ANALYSIS_START - URL: mainstream_test, Type: news, Total Articles: 5
+2026-02-22 20:29:33,392 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 588, Avg Length: 117.6
+2026-02-22 20:29:33,394 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 20:29:33,394 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 20:29:33,394 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-22 20:29:33,394 - INFO - ANALYSIS_COMPLETE - Final Score: 0.3, Confidence: Medium, Processing Time: 0.02s
+2026-02-22 20:29:33,394 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.741, Std Dev: 0.102, Raw Score: 0.259, Final Score: 0.307
+2026-02-22 20:29:33,394 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 20:29:33,394 - INFO - 127.0.0.1 - - [22/Feb/2026 20:29:33] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 20:29:35,926 - INFO - ANALYSIS_START - URL: biased_test, Type: news, Total Articles: 5
+2026-02-22 20:29:35,950 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 342, Avg Length: 68.4
+2026-02-22 20:29:35,950 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 20:29:35,950 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 20:29:35,950 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.160, Punctuation: 0.440, Caps: 0.320
+2026-02-22 20:29:35,950 - INFO - ANALYSIS_COMPLETE - Final Score: 0.0, Confidence: Medium, Processing Time: 0.02s
+2026-02-22 20:29:35,950 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.973, Std Dev: 0.022, Raw Score: 0.027, Final Score: 0.150
+2026-02-22 20:29:35,950 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 20:29:35,950 - INFO - 127.0.0.1 - - [22/Feb/2026 20:29:35] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 20:29:38,507 - INFO - ANALYSIS_START - URL: weak_test, Type: news, Total Articles: 5
+2026-02-22 20:29:38,524 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 122, Avg Length: 24.4
+2026-02-22 20:29:38,524 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 20:29:38,524 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 20:29:38,524 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-22 20:29:38,524 - INFO - ANALYSIS_COMPLETE - Final Score: 0.1, Confidence: Medium, Processing Time: 0.02s
+2026-02-22 20:29:38,536 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.912, Std Dev: 0.009, Raw Score: 0.088, Final Score: 0.171
+2026-02-22 20:29:38,536 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 20:29:38,536 - INFO - 127.0.0.1 - - [22/Feb/2026 20:29:38] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 21:20:48,550 - INFO - 127.0.0.1 - - [22/Feb/2026 21:20:48] "[33mGET /debug_model_stats HTTP/1.1[0m" 404 -
+2026-02-22 21:37:44,490 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.168.35.235:5000
+2026-02-22 21:37:44,490 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-22 21:39:26,535 - INFO - 127.0.0.1 - - [22/Feb/2026 21:39:26] "GET /debug_model_stats HTTP/1.1" 200 -
+2026-02-22 22:13:54,420 - INFO - 127.0.0.1 - - [22/Feb/2026 22:13:54] "GET /debug_model_stats HTTP/1.1" 200 -
+2026-02-22 22:14:01,750 - INFO - 127.0.0.1 - - [22/Feb/2026 22:14:01] "GET /health HTTP/1.1" 200 -
+2026-02-22 22:14:03,801 - INFO - ANALYSIS_START - URL: mainstream_test, Type: news, Total Articles: 5
+2026-02-22 22:14:03,807 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 588, Avg Length: 117.6
+2026-02-22 22:14:03,807 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 22:14:03,807 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 22:14:03,813 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-22 22:14:03,813 - INFO - ANALYSIS_COMPLETE - Final Score: 0.3, Confidence: Medium, Processing Time: 0.01s
+2026-02-22 22:14:03,814 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.741, Std Dev: 0.102, Raw Score: 0.259, Final Score: 0.132
+2026-02-22 22:14:03,814 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 22:14:03,816 - INFO - 127.0.0.1 - - [22/Feb/2026 22:14:03] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 22:14:06,353 - INFO - ANALYSIS_START - URL: biased_test, Type: news, Total Articles: 5
+2026-02-22 22:14:06,369 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 342, Avg Length: 68.4
+2026-02-22 22:14:06,369 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 22:14:06,369 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 22:14:06,371 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.160, Punctuation: 0.440, Caps: 0.320
+2026-02-22 22:14:06,371 - INFO - ANALYSIS_COMPLETE - Final Score: 0.0, Confidence: Medium, Processing Time: 0.02s
+2026-02-22 22:14:06,371 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.973, Std Dev: 0.022, Raw Score: 0.027, Final Score: 0.000
+2026-02-22 22:14:06,372 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 22:14:06,372 - INFO - 127.0.0.1 - - [22/Feb/2026 22:14:06] "POST /source_score HTTP/1.1" 200 -
+2026-02-22 22:14:08,901 - INFO - ANALYSIS_START - URL: weak_test, Type: news, Total Articles: 5
+2026-02-22 22:14:08,907 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 122, Avg Length: 24.4
+2026-02-22 22:14:08,907 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-22 22:14:08,907 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-22 22:14:08,916 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-22 22:14:08,917 - INFO - ANALYSIS_COMPLETE - Final Score: 0.1, Confidence: Medium, Processing Time: 0.02s
+2026-02-22 22:14:08,917 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.912, Std Dev: 0.009, Raw Score: 0.088, Final Score: 0.026
+2026-02-22 22:14:08,917 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-22 22:14:08,917 - INFO - 127.0.0.1 - - [22/Feb/2026 22:14:08] "POST /source_score HTTP/1.1" 200 -

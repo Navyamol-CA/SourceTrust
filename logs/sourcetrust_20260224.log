@@ -1,0 +1,91 @@
+2026-02-24 10:25:50,755 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.201.181:5000
+2026-02-24 10:25:50,755 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-24 10:31:01,372 - INFO - All ML models loaded successfully
+2026-02-24 10:31:01,388 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.201.181:5000
+2026-02-24 10:31:01,388 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-24 10:34:01,419 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-02-24 10:34:01,419 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-24 10:34:20,567 - INFO - 127.0.0.1 - - [24/Feb/2026 10:34:20] "GET /health HTTP/1.1" 200 -
+2026-02-24 10:36:16,378 - INFO - All ML models loaded successfully
+2026-02-24 10:36:16,401 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.201.181:5000
+2026-02-24 10:36:16,402 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-24 10:39:22,504 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-02-24 10:39:22,504 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-24 11:19:15,554 - INFO - All ML models loaded successfully
+2026-02-24 11:19:15,567 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.201.181:5000
+2026-02-24 11:19:15,567 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-24 11:34:29,231 - INFO - 127.0.0.1 - - [24/Feb/2026 11:34:29] "GET /health HTTP/1.1" 200 -
+2026-02-24 11:34:29,295 - INFO - 127.0.0.1 - - [24/Feb/2026 11:34:29] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-02-24 11:35:14,071 - INFO - 127.0.0.1 - - [24/Feb/2026 11:35:14] "OPTIONS /analyze HTTP/1.1" 200 -
+2026-02-24 11:35:14,329 - INFO - Analyzing URL: https://www.bbc.com/news
+2026-02-24 11:35:41,299 - INFO - ANALYSIS_START - URL: https://www.bbc.com/news, Type: news, Total Articles: 5
+2026-02-24 11:35:42,241 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 19471, Avg Length: 3894.2
+2026-02-24 11:35:42,242 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-24 11:35:42,242 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-24 11:35:42,242 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.040, Punctuation: 0.000, Caps: 0.480
+2026-02-24 11:35:42,242 - INFO - ANALYSIS_COMPLETE - Final Score: 0.9, Confidence: Medium, Processing Time: 0.94s
+2026-02-24 11:35:42,242 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.061, Std Dev: 0.029, Raw Score: 0.939, Final Score: 0.900
+2026-02-24 11:35:42,242 - INFO - BIAS_ADJUSTMENT - Applied: +0.050
+2026-02-24 11:35:42,244 - INFO - 127.0.0.1 - - [24/Feb/2026 11:35:42] "POST /analyze HTTP/1.1" 200 -
+2026-02-24 11:48:00,887 - INFO - 127.0.0.1 - - [24/Feb/2026 11:48:00] "OPTIONS /analyze HTTP/1.1" 200 -
+2026-02-24 11:48:01,145 - INFO - Analyzing URL: https://www.hindustantimes.com
+2026-02-24 11:48:30,058 - INFO - ANALYSIS_START - URL: https://www.hindustantimes.com, Type: news, Total Articles: 5
+2026-02-24 11:48:30,403 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 92768, Avg Length: 18553.6
+2026-02-24 11:48:30,403 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-24 11:48:30,403 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-24 11:48:30,403 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.180, Punctuation: 0.000, Caps: 0.740
+2026-02-24 11:48:30,411 - INFO - ANALYSIS_COMPLETE - Final Score: 0.7, Confidence: Medium, Processing Time: 0.35s
+2026-02-24 11:48:30,413 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.298, Std Dev: 0.301, Raw Score: 0.702, Final Score: 0.697
+2026-02-24 11:48:30,417 - INFO - BIAS_ADJUSTMENT - Applied: +0.050
+2026-02-24 11:48:30,419 - INFO - 127.0.0.1 - - [24/Feb/2026 11:48:30] "POST /analyze HTTP/1.1" 200 -
+2026-02-24 11:48:39,624 - INFO - 127.0.0.1 - - [24/Feb/2026 11:48:39] "OPTIONS /analyze HTTP/1.1" 200 -
+2026-02-24 11:48:39,941 - INFO - Analyzing URL: https://timesofindia.indiatimes.com
+2026-02-24 11:48:54,081 - INFO - ANALYSIS_START - URL: https://timesofindia.indiatimes.com, Type: news, Total Articles: 5
+2026-02-24 11:48:54,243 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 19054, Avg Length: 3810.8
+2026-02-24 11:48:54,248 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-24 11:48:54,250 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-24 11:48:54,252 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.120, Punctuation: 0.000, Caps: 0.480
+2026-02-24 11:48:54,252 - INFO - ANALYSIS_COMPLETE - Final Score: 0.8, Confidence: Medium, Processing Time: 0.17s
+2026-02-24 11:48:54,256 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.166, Std Dev: 0.120, Raw Score: 0.834, Final Score: 0.848
+2026-02-24 11:48:54,256 - INFO - BIAS_ADJUSTMENT - Applied: +0.050
+2026-02-24 11:48:54,261 - INFO - 127.0.0.1 - - [24/Feb/2026 11:48:54] "POST /analyze HTTP/1.1" 200 -
+2026-02-24 11:49:29,253 - INFO - 127.0.0.1 - - [24/Feb/2026 11:49:29] "OPTIONS /analyze HTTP/1.1" 200 -
+2026-02-24 11:49:29,565 - INFO - Analyzing URL: https://www.mathrubhumi.com/
+2026-02-24 11:50:39,030 - INFO - ANALYSIS_START - URL: https://www.mathrubhumi.com/, Type: news, Total Articles: 3
+2026-02-24 11:50:39,031 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 3 articles found, Context: https://www.mathrubhumi.com/
+2026-02-24 11:50:39,033 - INFO - 127.0.0.1 - - [24/Feb/2026 11:50:39] "POST /analyze HTTP/1.1" 200 -
+2026-02-24 11:51:42,531 - INFO - 127.0.0.1 - - [24/Feb/2026 11:51:42] "OPTIONS /analyze HTTP/1.1" 200 -
+2026-02-24 11:51:42,784 - INFO - Analyzing URL: https://www.altnews.in/tag/fake-news/
+2026-02-24 11:52:03,107 - INFO - ANALYSIS_START - URL: https://www.altnews.in/tag/fake-news/, Type: news, Total Articles: 5
+2026-02-24 11:52:03,139 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 8613, Avg Length: 1722.6
+2026-02-24 11:52:03,141 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-24 11:52:03,141 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-24 11:52:03,142 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.100
+2026-02-24 11:52:03,142 - INFO - ANALYSIS_COMPLETE - Final Score: 0.7, Confidence: Medium, Processing Time: 0.04s
+2026-02-24 11:52:03,142 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.274, Std Dev: 0.078, Raw Score: 0.726, Final Score: 0.771
+2026-02-24 11:52:03,142 - INFO - BIAS_ADJUSTMENT - Applied: +0.050
+2026-02-24 11:52:03,146 - INFO - 127.0.0.1 - - [24/Feb/2026 11:52:03] "POST /analyze HTTP/1.1" 200 -
+2026-02-24 11:52:58,191 - INFO - 127.0.0.1 - - [24/Feb/2026 11:52:58] "OPTIONS /analyze HTTP/1.1" 200 -
+2026-02-24 11:52:58,432 - INFO - Analyzing URL: https://www.theguardian.com/world
+2026-02-24 11:54:31,754 - INFO - ANALYSIS_START - URL: https://www.theguardian.com/world, Type: news, Total Articles: 4
+2026-02-24 11:54:31,754 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 4 articles found, Context: https://www.theguardian.com/world
+2026-02-24 11:54:31,760 - INFO - 127.0.0.1 - - [24/Feb/2026 11:54:31] "POST /analyze HTTP/1.1" 200 -
+2026-02-24 12:12:49,712 - INFO - 127.0.0.1 - - [24/Feb/2026 12:12:49] "OPTIONS /analyze HTTP/1.1" 200 -
+2026-02-24 12:12:49,984 - INFO - Analyzing URL: https://www.mathrubhumi.com/
+2026-02-24 12:13:58,089 - INFO - ANALYSIS_START - URL: https://www.mathrubhumi.com/, Type: news, Total Articles: 3
+2026-02-24 12:13:58,089 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 3 articles found, Context: https://www.mathrubhumi.com/
+2026-02-24 12:13:58,092 - INFO - 127.0.0.1 - - [24/Feb/2026 12:13:58] "POST /analyze HTTP/1.1" 200 -

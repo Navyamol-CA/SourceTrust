@@ -1,0 +1,116 @@
+2026-02-23 09:41:53,406 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.202.69:5000
+2026-02-23 09:41:53,406 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-23 09:42:30,583 - INFO - ANALYSIS_START - URL: test_mainstream, Type: news, Total Articles: 1
+2026-02-23 09:42:30,583 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 1 articles found, Context: test_mainstream
+2026-02-23 09:42:30,608 - INFO - 127.0.0.1 - - [23/Feb/2026 09:42:30] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 09:42:35,872 - INFO - ANALYSIS_START - URL: test_mainstream, Type: news, Total Articles: 5
+2026-02-23 09:42:35,889 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 246, Avg Length: 49.2
+2026-02-23 09:42:35,889 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-23 09:42:35,889 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-23 09:42:35,889 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-23 09:42:35,889 - INFO - ANALYSIS_COMPLETE - Final Score: 0.1, Confidence: Medium, Processing Time: 0.02s
+2026-02-23 09:42:35,889 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.868, Std Dev: 0.046, Raw Score: 0.132, Final Score: 0.048
+2026-02-23 09:42:35,894 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-23 09:42:35,894 - INFO - 127.0.0.1 - - [23/Feb/2026 09:42:35] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 09:42:50,463 - INFO - ANALYSIS_START - URL: test_biased, Type: news, Total Articles: 5
+2026-02-23 09:42:50,476 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 198, Avg Length: 39.6
+2026-02-23 09:42:50,478 - INFO - LANGUAGE_DISTRIBUTION - {'unknown': 2, 'en': 3}
+2026-02-23 09:42:50,478 - INFO - MODEL_USAGE - {'unknown': 2, 'en': 3}
+2026-02-23 09:42:50,478 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.060, Punctuation: 0.160, Caps: 0.100
+2026-02-23 09:42:50,478 - INFO - ANALYSIS_COMPLETE - Final Score: 0.2, Confidence: Medium, Processing Time: 0.02s
+2026-02-23 09:42:50,480 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.769, Std Dev: 0.221, Raw Score: 0.231, Final Score: 0.092
+2026-02-23 09:42:50,480 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-23 09:42:50,480 - INFO - 127.0.0.1 - - [23/Feb/2026 09:42:50] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 09:43:01,052 - INFO - 127.0.0.1 - - [23/Feb/2026 09:43:01] "GET /health HTTP/1.1" 200 -
+2026-02-23 09:43:03,076 - INFO - ANALYSIS_START - URL: mainstream_test, Type: news, Total Articles: 5
+2026-02-23 09:43:03,087 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 588, Avg Length: 117.6
+2026-02-23 09:43:03,087 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-23 09:43:03,087 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-23 09:43:03,088 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-23 09:43:03,088 - INFO - ANALYSIS_COMPLETE - Final Score: 0.3, Confidence: Medium, Processing Time: 0.01s
+2026-02-23 09:43:03,089 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.741, Std Dev: 0.102, Raw Score: 0.259, Final Score: 0.132
+2026-02-23 09:43:03,089 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-23 09:43:03,091 - INFO - 127.0.0.1 - - [23/Feb/2026 09:43:03] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 09:43:05,624 - INFO - ANALYSIS_START - URL: biased_test, Type: news, Total Articles: 5
+2026-02-23 09:43:05,639 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 342, Avg Length: 68.4
+2026-02-23 09:43:05,639 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-23 09:43:05,639 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-23 09:43:05,639 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.160, Punctuation: 0.440, Caps: 0.320
+2026-02-23 09:43:05,639 - INFO - ANALYSIS_COMPLETE - Final Score: 0.0, Confidence: Medium, Processing Time: 0.02s
+2026-02-23 09:43:05,643 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.973, Std Dev: 0.022, Raw Score: 0.027, Final Score: 0.000
+2026-02-23 09:43:05,643 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-23 09:43:05,643 - INFO - 127.0.0.1 - - [23/Feb/2026 09:43:05] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 09:43:08,168 - INFO - ANALYSIS_START - URL: weak_test, Type: news, Total Articles: 5
+2026-02-23 09:43:08,184 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 122, Avg Length: 24.4
+2026-02-23 09:43:08,184 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-23 09:43:08,185 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-23 09:43:08,185 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-23 09:43:08,185 - INFO - ANALYSIS_COMPLETE - Final Score: 0.1, Confidence: Medium, Processing Time: 0.02s
+2026-02-23 09:43:08,185 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.912, Std Dev: 0.009, Raw Score: 0.088, Final Score: 0.026
+2026-02-23 09:43:08,185 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-23 09:43:08,185 - INFO - 127.0.0.1 - - [23/Feb/2026 09:43:08] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 09:57:22,087 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.202.69:5000
+2026-02-23 09:57:22,087 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-23 09:57:33,190 - INFO - ANALYSIS_START - URL: test_mainstream, Type: news, Total Articles: 5
+2026-02-23 09:57:33,221 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 246, Avg Length: 49.2
+2026-02-23 09:57:33,221 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-23 09:57:33,221 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-23 09:57:33,221 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-23 09:57:33,221 - INFO - ANALYSIS_COMPLETE - Final Score: 0.1, Confidence: Medium, Processing Time: 0.03s
+2026-02-23 09:57:33,221 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.868, Std Dev: 0.046, Raw Score: 0.132, Final Score: 0.048
+2026-02-23 09:57:33,221 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-23 09:57:33,221 - INFO - 127.0.0.1 - - [23/Feb/2026 09:57:33] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 10:00:32,118 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.202.69:5000
+2026-02-23 10:00:32,118 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-23 10:11:31,072 - INFO - 127.0.0.1 - - [23/Feb/2026 10:11:31] "GET /health HTTP/1.1" 200 -
+2026-02-23 10:11:33,129 - INFO - ANALYSIS_START - URL: mainstream_test, Type: news, Total Articles: 5
+2026-02-23 10:11:33,147 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 588, Avg Length: 117.6
+2026-02-23 10:11:33,149 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-23 10:11:33,149 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-23 10:11:33,149 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-23 10:11:33,149 - INFO - ANALYSIS_COMPLETE - Final Score: 0.3, Confidence: Medium, Processing Time: 0.02s
+2026-02-23 10:11:33,149 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.741, Std Dev: 0.102, Raw Score: 0.259, Final Score: 0.132
+2026-02-23 10:11:33,149 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-23 10:11:33,152 - INFO - 127.0.0.1 - - [23/Feb/2026 10:11:33] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 10:11:35,688 - INFO - ANALYSIS_START - URL: biased_test, Type: news, Total Articles: 5
+2026-02-23 10:11:35,706 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 342, Avg Length: 68.4
+2026-02-23 10:11:35,708 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-23 10:11:35,708 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-23 10:11:35,708 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.160, Punctuation: 0.440, Caps: 0.320
+2026-02-23 10:11:35,708 - INFO - ANALYSIS_COMPLETE - Final Score: 0.0, Confidence: Medium, Processing Time: 0.02s
+2026-02-23 10:11:35,708 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.973, Std Dev: 0.022, Raw Score: 0.027, Final Score: 0.000
+2026-02-23 10:11:35,708 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-23 10:11:35,710 - INFO - 127.0.0.1 - - [23/Feb/2026 10:11:35] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 10:11:38,270 - INFO - ANALYSIS_START - URL: weak_test, Type: news, Total Articles: 5
+2026-02-23 10:11:38,291 - INFO - PREPROCESSING_STATS - Total Texts: 5, Total Chars: 122, Avg Length: 24.4
+2026-02-23 10:11:38,291 - INFO - LANGUAGE_DISTRIBUTION - {'en': 5}
+2026-02-23 10:11:38,291 - INFO - MODEL_USAGE - {'en': 5}
+2026-02-23 10:11:38,291 - INFO - CREDIBILITY_INDICATORS - Sensational: 0.000, Punctuation: 0.000, Caps: 0.000
+2026-02-23 10:11:38,291 - INFO - ANALYSIS_COMPLETE - Final Score: 0.1, Confidence: Medium, Processing Time: 0.02s
+2026-02-23 10:11:38,293 - INFO - SCORE_CALCULATION - Avg Fake Prob: 0.912, Std Dev: 0.009, Raw Score: 0.088, Final Score: 0.026
+2026-02-23 10:11:38,293 - INFO - BIAS_ADJUSTMENT - Not applied
+2026-02-23 10:11:38,293 - INFO - 127.0.0.1 - - [23/Feb/2026 10:11:38] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 10:11:48,422 - INFO - 127.0.0.1 - - [23/Feb/2026 10:11:48] "GET /debug_model_stats HTTP/1.1" 200 -
+2026-02-23 12:31:56,118 - INFO - ANALYSIS_START - URL: test_mainstream, Type: news, Total Articles: 2
+2026-02-23 12:31:56,118 - ERROR - ERROR - Type: INSUFFICIENT_ARTICLES, Message: Only 2 articles found, Context: test_mainstream
+2026-02-23 12:31:56,121 - INFO - 127.0.0.1 - - [23/Feb/2026 12:31:56] "POST /source_score HTTP/1.1" 200 -
+2026-02-23 15:19:47,294 - INFO - 127.0.0.1 - - [23/Feb/2026 15:19:47] "[33mPOST /analyze_source HTTP/1.1[0m" 404 -
+2026-02-23 15:28:45,812 - INFO - 127.0.0.1 - - [23/Feb/2026 15:28:45] "[33mPOST /analyze_source HTTP/1.1[0m" 404 -
+2026-02-23 15:30:22,308 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.202.49:5000
+2026-02-23 15:30:22,308 - INFO - [33mPress CTRL+C to quit[0m
+2026-02-23 15:31:33,705 - INFO - 127.0.0.1 - - [23/Feb/2026 15:31:33] "POST /analyze_source HTTP/1.1" 200 -
+2026-02-23 15:32:20,112 - INFO - 127.0.0.1 - - [23/Feb/2026 15:32:20] "GET /health HTTP/1.1" 200 -
+2026-02-23 15:32:34,643 - INFO - 127.0.0.1 - - [23/Feb/2026 15:32:34] "POST /analyze_source HTTP/1.1" 200 -
+2026-02-23 15:32:36,740 - INFO - 127.0.0.1 - - [23/Feb/2026 15:32:36] "GET /debug_model_stats HTTP/1.1" 200 -

@@ -7,3 +7,6 @@ langdetect
 requests
 beautifulsoup4
 Flask-Cors
+newspaper3k
+lxml_html_clean
+lime

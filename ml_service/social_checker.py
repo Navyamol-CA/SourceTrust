@@ -1,4 +1,4 @@
-from predict import predict_news
+from predict_content import predict_content
 
 
 def check_social_posts(posts):
@@ -6,9 +6,9 @@ def check_social_posts(posts):
     fake_count = 0
 
     for text in posts:
-        pred = predict_news(text)
+        pred = predict_content(text)
 
-        label = pred["label"]
+        label = pred["prediction"]
         confidence = pred["confidence"]
 
         if label == 0:

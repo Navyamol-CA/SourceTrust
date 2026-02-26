@@ -1,12 +1,14 @@
 import joblib
+from pathlib import Path
 
 # Load English model
-en_model = joblib.load("models/model_en.pkl")
-en_vectorizer = joblib.load("models/vectorizer_en.pkl")
+models_dir = Path("../models")
+en_model = joblib.load(models_dir / "model_en.pkl")
+en_vectorizer = joblib.load(models_dir / "vectorizer_en.pkl")
 
 # Load Malayalam model
-ml_model = joblib.load("models/model_mal.pkl")
-ml_vectorizer = joblib.load("models/vectorizer_mal.pkl")
+ml_model = joblib.load(models_dir / "model_mal.pkl")
+ml_vectorizer = joblib.load(models_dir / "vectorizer_mal.pkl")
 
 
 def predict_text(text, lang="en"):

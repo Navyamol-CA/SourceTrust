@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const BASE_URL = "http://127.0.0.1:5000";
+const BASE_URL = "http://localhost:5000";
 
 /* -----------------------------
    1. Single Content Prediction
@@ -15,23 +15,11 @@ export const predictContent = async (text) => {
 };
 
 /* -----------------------------
-   2. Source Score from Contents
------------------------------ */
-export const getSourceScore = async (contents) => {
-  try {
-    const res = await axios.post(`${BASE_URL}/source_score`, { contents });
-    return res.data;
-  } catch (err) {
-    return { error: "Source scoring failed" };
-  }
-};
-
-/* -----------------------------
-   3. Source Credibility by URL
+   2. Source Credibility Analysis
 ----------------------------- */
 export const getSourceByUrl = async (url, max_posts = 20) => {
   try {
-    const res = await axios.post(`${BASE_URL}/source_url`, {
+    const res = await axios.post(`${BASE_URL}/analyze`, {
       url,
       max_posts,
     });
@@ -42,7 +30,7 @@ export const getSourceByUrl = async (url, max_posts = 20) => {
 };
 
 /* -----------------------------
-   4. Compare Two Sources
+   3. Compare Two Sources
 ----------------------------- */
 export const compareSources = async (url1, url2) => {
   try {
@@ -53,19 +41,5 @@ export const compareSources = async (url1, url2) => {
     return res.data;
   } catch (err) {
     return { error: "Comparison failed" };
-  }
-};
-
-/* -----------------------------
-   5. Social Media Credibility
------------------------------ */
-export const socialScore = async (posts) => {
-  try {
-    const res = await axios.post(`${BASE_URL}/social_score`, {
-      posts,
-    });
-    return res.data;
-  } catch (err) {
-    return { error: "Social scoring failed" };
   }
 };
