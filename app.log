@@ -67,3 +67,249 @@ INFO:werkzeug:[33mPress CTRL+C to quit[0m
 INFO:werkzeug:127.0.0.1 - - [26/Feb/2026 10:22:24] "OPTIONS /analyze HTTP/1.1" 200 -
 INFO:__main__:Analyzing URL: https://www.manoramaonline.com/
 INFO:werkzeug:127.0.0.1 - - [26/Feb/2026 10:23:20] "POST /analyze HTTP/1.1" 200 -
+INFO:__main__:All ML models loaded successfully
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.214.120.235:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 16:50:14] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.manoramaonline.com
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 16:50:47] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 16:51:29] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.bbc.com/news
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 16:51:48] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 16:52:15] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.ndtv.com/blog
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 16:52:17] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 16:53:19] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://www.facebook.com/keralapolice/
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 16:53:21] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 16:55:59] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+ERROR:__main__:Bulk text social analysis error: name 'prob_fake' is not defined
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 16:56:01] "[35m[1mPOST /api/analyze-bulk-text HTTP/1.1[0m" 500 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 17:19:53] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://www.facebook.com/keralapolice/
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 17:19:54] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 17:20:05] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.reddit.com/r/kerala/
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 17:20:11] "POST /analyze HTTP/1.1" 200 -
+INFO:__main__:All ML models loaded successfully
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.214.120.235:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:02:10] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.hindustantimes.com
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:02:23] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:02:40] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.bbc.com/news
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:02:52] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:14:43] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.bbc.com/news
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:15:00] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:15:43] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.hindustantimes.com
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:17:42] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:18:13] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://timesofindia.indiatimes.com
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:18:25] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:18:46] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.reuters.com/world
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:18:48] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:20:05] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.theguardian.com/world
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:20:29] "POST /analyze HTTP/1.1" 200 -
+INFO:__main__:All ML models loaded successfully
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.214.120.235:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 19:59:51] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.theguardian.com/world
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:05:06] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.bbc.com/news
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:10:47] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:11:15] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:12:49] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.theguardian.com/world
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:14:19] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:16:21] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: http://breaking-news-today-24.blogspot.com
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:17:21] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:21:45] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: http://breaking-news-today-24.blogspot.com
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:22:03] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: facebook.com/keralapolice
+WARNING:__main__:Failed to extract social metadata for facebook.com/keralapolice: Invalid URL 'facebook.com/keralapolice': No scheme supplied. Perhaps you meant https://facebook.com/keralapolice?
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:22:04] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 20:22:59] "POST /analyze HTTP/1.1" 200 -
+INFO:__main__:All ML models loaded successfully
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.214.120.235:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 21:49:53] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: http://breaking-news-today-24.blogspot.com/
+INFO:werkzeug:127.0.0.1 - - [01/Mar/2026 21:51:02] "POST /analyze HTTP/1.1" 200 -
+INFO:__main__:All ML models loaded successfully
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.201.159:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:06:59] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.manoramaonline.com
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:07:53] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:11:18] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.bbc.com/news
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:11:38] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:14:53] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.thehindu.com
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:15:29] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:16:18] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: facebook.com/keralapolice
+WARNING:__main__:Failed to extract social metadata for facebook.com/keralapolice: Invalid URL 'facebook.com/keralapolice': No scheme supplied. Perhaps you meant https://facebook.com/keralapolice?
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:16:18] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:16:36] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:16:41] "POST /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:20:02] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://facebook.com/keralapolice
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:20:05] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:20:18] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:20:22] "POST /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:25:58] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: http://www.theunrealtimes.com
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:26:01] "[35m[1mPOST /analyze HTTP/1.1[0m" 503 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:26:09] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: http://www.theunrealtimes.com
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:26:12] "[35m[1mPOST /analyze HTTP/1.1[0m" 503 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:26:24] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.manoramaonline.com
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:27:34] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:28:39] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: http://fb.com/kerelanews
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:28:43] "[31m[1mPOST /analyze HTTP/1.1[0m" 400 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:28:53] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: http://facebook.com/kerelanews
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:28:56] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:29:01] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:29:02] "POST /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:41:50] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: http://www.fakingnews.com
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:41:50] "[35m[1mPOST /analyze HTTP/1.1[0m" 503 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:44:26] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://facebook.com/keralapolice
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:44:29] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:44:39] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://facebook.com/keralapolice
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:44:42] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:45:50] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://facebook.com/keralapolice
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:45:53] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:46:04] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:46:07] "POST /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:46:35] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://www.facebook.com/TheUnrealTimes
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:46:37] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:46:46] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:46:48] "POST /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:50:07] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.manoramaonline.com
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 10:51:08] "POST /analyze HTTP/1.1" 200 -
+INFO:__main__:All ML models loaded successfully
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.201.159:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:__main__:All ML models loaded successfully
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.201.159:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:14:21] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://www.facebook.com/TheUnrealTimes
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:14:23] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:16:21] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:16:24] "POST /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:16:34] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://breakingnews-kerala.blogspot.com/
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:16:36] "[31m[1mPOST /analyze HTTP/1.1[0m" 400 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:17:55] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: http://breaking-news-today-24.blogspot.com
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:18:45] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:21:04] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.manoramaonline.com
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:21:50] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:22:46] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://facebook.com/keralapolice
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:22:49] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:23:06] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:23:08] "POST /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:28:39] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://faceb.com/keralapolice
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:29:03] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:29:10] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://fb.com/keralapolice
+INFO:werkzeug:127.0.0.1 - - [02/Mar/2026 11:29:12] "[31m[1mPOST /analyze HTTP/1.1[0m" 400 -
+INFO:__main__:All ML models loaded successfully
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.200.147:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:36:43] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.asianetnews.com/
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:37:03] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:37:55] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://facebook.com/keralapolice
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:37:58] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:38:08] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:38:11] "POST /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:38:54] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://www.facebook.com/TheUnrealTimes
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:38:55] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:39:05] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:39:08] "POST /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:39:32] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://breakingnews-kerala.blogspot.com/
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:39:35] "[31m[1mPOST /analyze HTTP/1.1[0m" 400 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:39:49] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: http://breaking-news-today-24.blogspot.com
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 13:40:52] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 14:39:24] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.bbc.com/news
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 14:39:39] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 15:12:17] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.bbc.com/news
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 15:13:21] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 15:23:00] "OPTIONS /api/analyze-social HTTP/1.1" 200 -
+INFO:__main__:Social media analysis for URL: https://facebook.com/keralapolice
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 15:23:03] "POST /api/analyze-social HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 15:23:28] "OPTIONS /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 15:23:30] "POST /api/analyze-bulk-text HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 15:24:16] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://indianexpress.com/
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 15:25:15] "POST /analyze HTTP/1.1" 200 -
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 15:26:13] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: http://breaking-news-today-24.blogspot.com
+INFO:werkzeug:127.0.0.1 - - [03/Mar/2026 15:27:10] "POST /analyze HTTP/1.1" 200 -
+INFO:__main__:All ML models loaded successfully
+INFO:werkzeug:[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.97.203.235:5000
+INFO:werkzeug:[33mPress CTRL+C to quit[0m
+INFO:werkzeug:127.0.0.1 - - [09/Mar/2026 16:49:47] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.deshabhimani.com/
+INFO:werkzeug:127.0.0.1 - - [09/Mar/2026 16:49:49] "[31m[1mPOST /analyze HTTP/1.1[0m" 400 -
+INFO:werkzeug:127.0.0.1 - - [09/Mar/2026 16:50:02] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.manoramaonline.com
+INFO:werkzeug:127.0.0.1 - - [09/Mar/2026 19:07:02] "OPTIONS /analyze HTTP/1.1" 200 -
+INFO:__main__:Analyzing URL: https://www.manoramaonline.com
+INFO:werkzeug:127.0.0.1 - - [09/Mar/2026 19:07:18] "[35m[1mPOST /analyze HTTP/1.1[0m" 503 -

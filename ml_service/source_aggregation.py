@@ -17,6 +17,15 @@ from .safety_logger import (
 )
 
 
+# Free/unverified platforms that receive a calibrated penalty
+FREE_PLATFORMS = {
+    "blogspot.com",
+    "wordpress.com",
+    "medium.com",
+    "tumblr.com",
+    "substack.com",
+}
+
 # Whitelisted high-reputation domains that get a calibrated boost
 TRUSTED_DOMAINS = {
     "mathrubhumi.com",
@@ -29,6 +38,7 @@ TRUSTED_DOMAINS = {
     "timesofindia.indiatimes.com",
     "ndtv.com",
     "bbc.com",
+    "theguardian.com",
     "reuters.com",
     "apnews.com",
 }
@@ -186,32 +196,57 @@ def aggregate_source(contents, url=None):
     if real_percentage > 0.7:  # More than 70% articles classified as real
         bias_adjustment = 0.05  # +5% credibility
     
-    # Apply final credibility adjustment with calibration
-    final_score = _apply_credibility_adjustment(
-        avg_credibility_score,
-        avg_indicators,
-        avg_fake_probability,
-        std_deviation,
-    )
-
-    # Apply bias adjustment
-    final_score = min(0.90, final_score + bias_adjustment)  # Base cap before domain boost
-
-    # Apply additional boost for trusted, high-reputation domains
+    # Determine if this is a trusted/high-reputation domain
+    is_trusted_domain = False
     trusted_boost = 0.0
     domain = None
+    is_free_blog = False
     if url:
         try:
             domain = urlparse(url).netloc.lower()
             for trusted in TRUSTED_DOMAINS:
                 if domain == trusted or domain.endswith("." + trusted):
-                    trusted_boost = 0.20  # +20% credibility
+                    is_trusted_domain = True
+                    trusted_boost = 0.20  # +20% credibility for trusted outlets
+                    break
+            for free_platform in FREE_PLATFORMS:
+                if free_platform in domain or domain.endswith("." + free_platform):
+                    is_free_blog = True
                     break
         except Exception:
             domain = None
 
-    # Final score is capped at 100% (1.0 on 0-1 scale)
+    # Apply final credibility adjustment with calibration, taking domain trust into account
+    final_score = _apply_credibility_adjustment(
+        avg_credibility_score,
+        avg_indicators,
+        avg_fake_probability,
+        std_deviation,
+        is_trusted=is_trusted_domain,
+    )
+
+    # Apply bias adjustment
+    final_score = min(0.90, final_score + bias_adjustment)  # Base cap before domain boost
+
+    # Final score is capped at 100% (1.0 on 0-1 scale) after domain boost
     final_score = min(1.0, final_score + trusted_boost)
+
+    # Unverified Platform penalty: -20% for free blogs (blogspot, wordpress, etc.)
+    unverified_penalty = 0.0
+    factual_recovery = 0.0
+    if is_free_blog:
+        unverified_penalty = 0.20  # -20% Unverified Platform penalty
+        final_score = max(0.0, final_score - unverified_penalty)
+        # If content is highly factual and matches news patterns, allow score recovery
+        is_highly_factual = (
+            real_percentage > 0.7
+            and avg_indicators.get("sensational_score", 1.0) < 0.3
+            and avg_indicators.get("punctuation_score", 1.0) < 0.3
+            and avg_indicators.get("caps_score", 1.0) < 0.3
+        )
+        if is_highly_factual:
+            factual_recovery = 0.10  # +10% recovery for factual content
+            final_score = min(1.0, final_score + factual_recovery)
     
     # Log score calculation details
     log_score_calculation(avg_fake_probability, std_deviation, avg_credibility_score, final_score)
@@ -260,6 +295,8 @@ def aggregate_source(contents, url=None):
             "all_caps_score": round(avg_indicators['caps_score'], 3)
         },
         "bias_adjustment_applied": bias_adjustment > 0,
+        "unverified_platform_penalty_applied": is_free_blog,
+        "factual_content_recovery_applied": factual_recovery > 0,
         "confidence_note": confidence_note,
         "source_url": url,
         "friendly_summary": friendly_summary,
@@ -277,6 +314,7 @@ def aggregate_source(contents, url=None):
     result = {
         "credibility_score": round(final_score_percent, 1),  # Convert to 0-100 scale
         "trust_level": trust_level,
+        "is_free_blog": is_free_blog,
         "explanation": explanation,
         "detailed_results": prediction_results.get("detailed_results", [])[:5],  # Include first 5 detailed results
         "friendly_summary": friendly_summary,
@@ -287,7 +325,7 @@ def aggregate_source(contents, url=None):
 
     return result
 
-def _apply_credibility_adjustment(base_score, indicators, avg_fake_prob, std_dev=None):
+def _apply_credibility_adjustment(base_score, indicators, avg_fake_prob, std_dev=None, is_trusted=False):
     """
     Apply final credibility score adjustment with improved calibration
     
@@ -306,15 +344,21 @@ def _apply_credibility_adjustment(base_score, indicators, avg_fake_prob, std_dev
     # Raw score calculation
     raw_score = 1.0 - avg_fake_prob
     print(f"🔍 DEBUG - Raw credibility (1 - avg_fake_prob): {raw_score:.3f}")
+
+    # For trusted, verified domains we start from a higher base
+    if is_trusted:
+        raw_score = max(raw_score, 0.80)  # High base credibility for outlets like Guardian/Reuters
+        print(f"🔍 DEBUG - Trusted domain base adjusted to: {raw_score:.3f}")
     
     # NEW CALIBRATION: Use linear transformation for explainability
     calibrated_score = (raw_score)  # Linear: (1 - avg_fake_prob)
     print(f"🔍 DEBUG - Calibrated score (linear): {calibrated_score:.3f}")
     
     # Apply sensational content penalties
-    sensational_penalty = indicators['sensational_score'] * 0.1
-    punctuation_penalty = indicators['punctuation_score'] * 0.05
-    caps_penalty = indicators['caps_score'] * 0.05
+    penalty_scale = 0.5 if is_trusted else 1.0
+    sensational_penalty = indicators['sensational_score'] * 0.1 * penalty_scale
+    punctuation_penalty = indicators['punctuation_score'] * 0.05 * penalty_scale
+    caps_penalty = indicators['caps_score'] * 0.05 * penalty_scale
     
     total_penalty = sensational_penalty + punctuation_penalty + caps_penalty
     final_score = calibrated_score - total_penalty

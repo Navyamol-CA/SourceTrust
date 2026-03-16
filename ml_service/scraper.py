@@ -7,6 +7,28 @@ from newspaper import Article
 # Number of valid articles after which we stop early to reduce latency
 EARLY_EXIT_VALID_ARTICLES = 3
 
+# Error message for network failures (no fallback content, no score calculated)
+NETWORK_ERROR_MESSAGE = (
+    "Network Error: Could not connect to the source. "
+    "Please check your internet and try again."
+)
+
+
+class NetworkFetchError(Exception):
+    """Raised when content cannot be fetched due to network/DNS/timeout issues."""
+
+    def __init__(self, message=NETWORK_ERROR_MESSAGE):
+        super().__init__(message)
+        self.message = message
+
+
+class SourceBlockedError(Exception):
+    """Raised when the source is blocked (e.g. 401/403) and content is not accessible."""
+
+    def __init__(self, message="Source appears to be blocked or requires authentication."):
+        super().__init__(message)
+        self.message = message
+
 
 def _clean_text(s):
     return " ".join(s.split()).strip()
@@ -109,16 +131,31 @@ def _extract_article_text(html):
     Legacy HTML-based extraction used as a fallback when newspaper3k fails.
     """
     soup = BeautifulSoup(html, "html.parser")
-    
-    article = soup.find("article")
-    if article:
-        paragraphs = article.find_all("p")
-    else:
-        main = soup.find("main")
-        if main:
-            paragraphs = main.find_all("p")
+
+    # Site-specific containers (helps with sites like NDTV blogs)
+    ndtv_containers = [
+        soup.find("div", id="ins_storybody"),
+        soup.find("div", class_="story__content"),
+        soup.find("div", class_="sp-cn-ins_story-body"),
+    ]
+    paragraphs = []
+    for container in ndtv_containers:
+        if container:
+            paragraphs = container.find_all("p")
+            if paragraphs:
+                break
+
+    # Generic fallbacks
+    if not paragraphs:
+        article = soup.find("article")
+        if article:
+            paragraphs = article.find_all("p")
         else:
-            paragraphs = soup.find_all("p")
+            main = soup.find("main")
+            if main:
+                paragraphs = main.find_all("p")
+            else:
+                paragraphs = soup.find_all("p")
     
     text_parts = []
     for p in paragraphs:
@@ -170,6 +207,9 @@ def _handle_youtube_channel(url, max_posts=20):
         }
         
         response = requests.get(url, timeout=15, headers=headers)
+        if response.status_code in (401, 403):
+            print(f"YouTube channel blocked or unauthorized: {url} | Status code: {response.status_code}")
+            raise SourceBlockedError()
         if response.status_code != 200:
             return []
         
@@ -195,7 +235,9 @@ def _handle_youtube_channel(url, max_posts=20):
         content.extend(videos)
         
         return content[:max_posts]
-        
+
+    except (requests.exceptions.ConnectionError, requests.exceptions.Timeout, requests.exceptions.RequestException):
+        raise NetworkFetchError()
     except Exception as e:
         print(f"YouTube extraction failed: {e}")
         return []
@@ -211,6 +253,9 @@ def _handle_facebook_page(url, max_posts=20):
         }
         
         response = requests.get(url, timeout=15, headers=headers)
+        if response.status_code in (401, 403):
+            print(f"Facebook page blocked or unauthorized: {url} | Status code: {response.status_code}")
+            raise SourceBlockedError()
         if response.status_code != 200:
             return []
         
@@ -240,7 +285,9 @@ def _handle_facebook_page(url, max_posts=20):
                 break
         
         return content[:max_posts]
-        
+
+    except (requests.exceptions.ConnectionError, requests.exceptions.Timeout, requests.exceptions.RequestException):
+        raise NetworkFetchError()
     except Exception as e:
         print(f"Facebook extraction failed: {e}")
         return []
@@ -256,6 +303,9 @@ def _handle_instagram_profile(url, max_posts=20):
         }
         
         response = requests.get(url, timeout=15, headers=headers)
+        if response.status_code in (401, 403):
+            print(f"Instagram profile blocked or unauthorized: {url} | Status code: {response.status_code}")
+            raise SourceBlockedError()
         if response.status_code != 200:
             return []
         
@@ -289,7 +339,9 @@ def _handle_instagram_profile(url, max_posts=20):
                 break
         
         return content[:max_posts]
-        
+
+    except (requests.exceptions.ConnectionError, requests.exceptions.Timeout, requests.exceptions.RequestException):
+        raise NetworkFetchError()
     except Exception as e:
         print(f"Instagram extraction failed: {e}")
         return []
@@ -305,6 +357,9 @@ def _handle_blog_platform(url, max_posts=20):
         }
         
         response = requests.get(url, timeout=15, headers=headers)
+        if response.status_code in (401, 403):
+            print(f"Blog platform blocked or unauthorized: {url} | Status code: {response.status_code}")
+            raise SourceBlockedError()
         if response.status_code != 200:
             return []
         
@@ -350,7 +405,9 @@ def _handle_blog_platform(url, max_posts=20):
                 posts.append(main_text)
 
         return posts[:max_posts]
-        
+
+    except (requests.exceptions.ConnectionError, requests.exceptions.Timeout, requests.exceptions.RequestException):
+        raise NetworkFetchError()
     except Exception as e:
         print(f"Blog extraction failed: {e}")
         return []
@@ -369,35 +426,38 @@ def fetch_posts_from_url(url, max_posts=10, min_words=40):
     if max_posts <= 0:
         max_posts = 10
 
-    # Detect URL type and use appropriate handler
-    parsed_url = urlparse(url.lower())
-    domain = parsed_url.netloc
-    
-    # Social media handlers
-    if 'youtube.com' in domain:
-        print(f"Detected YouTube URL: {url}")
-        posts = _handle_youtube_channel(url, max_posts)
-    elif 'facebook.com' in domain:
-        print(f"Detected Facebook URL: {url}")
-        posts = _handle_facebook_page(url, max_posts)
-    elif 'instagram.com' in domain:
-        print(f"Detected Instagram URL: {url}")
-        posts = _handle_instagram_profile(url, max_posts)
-    elif any(platform in domain for platform in ['blogspot.com', 'wordpress.com', 'blog', 'wp']):
-        print(f"Detected blog platform URL: {url}")
-        posts = _handle_blog_platform(url, max_posts)
-    else:
-        # Standard news website handling
-        print(f"Detected standard website URL: {url}")
-        posts = _handle_standard_website(url, max_posts, min_words)
-    
-    # Fallback if no posts found
+    try:
+        # Detect URL type and use appropriate handler
+        parsed_url = urlparse(url.lower())
+        domain = parsed_url.netloc
+        
+        # Social media handlers
+        if 'youtube.com' in domain:
+            print(f"Detected YouTube URL: {url}")
+            posts = _handle_youtube_channel(url, max_posts)
+        elif 'facebook.com' in domain:
+            print(f"Detected Facebook URL: {url}")
+            posts = _handle_facebook_page(url, max_posts)
+        elif 'instagram.com' in domain:
+            print(f"Detected Instagram URL: {url}")
+            posts = _handle_instagram_profile(url, max_posts)
+        elif any(platform in domain for platform in ['blogspot.com', 'wordpress.com', 'blog', 'wp']):
+            print(f"Detected blog platform URL: {url}")
+            posts = _handle_blog_platform(url, max_posts)
+        else:
+            # Standard news website handling
+            print(f"Detected standard website URL: {url}")
+            posts = _handle_standard_website(url, max_posts, min_words)
+    except SourceBlockedError:
+        return {"error": "source_blocked"}
+    except NetworkFetchError:
+        return {"error": "network_issue"}
+
+    # Do NOT use fallback content when fetch fails - return empty so app returns error
     if not posts:
-        print(f"No content extracted from {url}, using fallback content...")
-        domain_name = domain if domain else "unknown"
-        fallback_content = f"Sample news article from {domain_name}. This is a fallback content for testing purposes when web scraping fails. The system demonstrates credibility analysis capabilities."
-        posts = [fallback_content]
-    
+        print(f"No content extracted from {url}")
+        return []
+
     print(f"Successfully extracted {len(posts)} posts from {url}")
     return posts[:max_posts]
 
@@ -412,8 +472,12 @@ def _handle_standard_website(url, max_posts=20, min_words=60):
 
     try:
         response = requests.get(url, timeout=15, headers=headers)
+        if response.status_code in (401, 403):
+            print(f"Source blocked or unauthorized: {url} | Status code: {response.status_code}")
+            raise SourceBlockedError()
         if response.status_code != 200:
             print(f"Failed to fetch: {url} | Status code: {response.status_code}")
+            # Treat other non-200 responses as non-fatal fetch failures with no content
             return []
 
         soup = BeautifulSoup(response.text, "html.parser")
@@ -461,6 +525,8 @@ def _handle_standard_website(url, max_posts=20, min_words=60):
 
         return posts
 
+    except (requests.exceptions.ConnectionError, requests.exceptions.Timeout, requests.exceptions.RequestException):
+        raise NetworkFetchError()
     except Exception as e:
         print(f"Error fetching {url}: {e}")
         return []
